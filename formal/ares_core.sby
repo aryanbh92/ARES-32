@@ -1,0 +1,21 @@
+[options]
+mode bmc
+depth 20
+
+[engines]
+smtbmc boolector
+
+[script]
+read -formal ares_pkg.sv
+read -formal ares_alu.sv
+read -formal ares_regfile.sv
+read -formal ares_hazard_unit.sv
+read -formal ares_formal.sv
+prep -top ares_formal
+
+[files]
+../rtl/core/ares_pkg.sv
+../rtl/alu/ares_alu.sv
+../rtl/register_file/ares_regfile.sv
+../rtl/hazards/ares_hazard_unit.sv
+ares_formal.sv
