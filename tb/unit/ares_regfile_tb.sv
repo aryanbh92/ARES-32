@@ -1,8 +1,11 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_regfile_tb.sv
-// Description: Self-checking unit testbench for ARES-32 Register File
-// =============================================================================
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_regfile_tb.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
+// Description: Architectural Register File Verification Testbench
+//              Validates hardwired zero invariance (x0), dual asynchronous read
+//              ports, synchronous write commit, and write-through internal bypass.
+// ==============================================================================
 
 `timescale 1ns / 1ps
 

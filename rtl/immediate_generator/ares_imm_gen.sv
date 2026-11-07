@@ -1,9 +1,11 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_imm_gen.sv
-// Description: Synthesizable Immediate Generator & Sign-Extender for RV32I
-//              Decodes and sign-extends I, S, B, U, and J immediate formats.
-// =============================================================================
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_imm_gen.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
+// Description: Synthesizable Immediate Generator & Sign-Extender (RV32I)
+//              Decodes and sign-extends I, S, B, U, and J instruction formats.
+//              Bit 0 is hardwired to 0 for B-Type and J-Type to enforce 2-byte alignment.
+// ==============================================================================
 
 `timescale 1ns / 1ps
 

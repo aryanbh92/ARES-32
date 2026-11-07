@@ -1,8 +1,10 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_pipe_ex_mem.sv
-// Description: EX/MEM Pipeline Register (Execute to Memory Access)
-// =============================================================================
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_pipe_ex_mem.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
+// Description: EX/MEM Inter-Stage Pipeline Register (Execute to Memory Access)
+//              Samples ALU execution results, store payloads, and writeback metadata
+// ==============================================================================
 
 `timescale 1ns / 1ps
 
@@ -39,24 +41,35 @@ module ares_pipe_ex_mem
     output logic [2:0]       mem_funct3
 );
 
+    // -------------------------------------------------------------------------
+    // Synchronous Pipeline Flop Array
+    // Design Note: EX/MEM boundary does not require synchronous flushing under 
+    // basic branch resolution because branches resolve at the end of EX, 
+    // simultaneously flushing IF/ID and ID/EX while allowing previous EX results 
+    // to complete cleanly.
+    // -------------------------------------------------------------------------
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
+            // Clear all control strobes to prevent spurious memory operations
             mem_reg_write  <= 1'b0;
             mem_result_src <= RESULT_ALU;
             mem_mem_write  <= 1'b0;
             mem_mem_read   <= 1'b0;
 
+            // Zero datapaths on reset
             mem_alu_result <= 32'd0;
             mem_write_data <= 32'd0;
             mem_rd_addr    <= 5'd0;
             mem_pc_plus_4  <= 32'd0;
             mem_funct3     <= 3'd0;
         end else begin
+            // Propagate control signals
             mem_reg_write  <= ex_reg_write;
             mem_result_src <= ex_result_src;
             mem_mem_write  <= ex_mem_write;
             mem_mem_read   <= ex_mem_read;
 
+            // Propagate calculated address / ALU result and store operand
             mem_alu_result <= ex_alu_result;
             mem_write_data <= ex_write_data;
             mem_rd_addr    <= ex_rd_addr;

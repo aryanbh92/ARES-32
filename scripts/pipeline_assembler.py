@@ -1,8 +1,10 @@
-# =============================================================================
-# Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-# Script:  pipeline_assembler.py
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# Script:      pipeline_assembler.py
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
 # Description: Generates targeted hazard-verification program for 5-stage pipeline
-# =============================================================================
+#              Tests RAW data forwarding, load-use stall bubbles, and branch flushes
+# ==============================================================================
 
 import os
 from assembler import (

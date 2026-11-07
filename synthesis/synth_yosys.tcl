@@ -1,8 +1,11 @@
-# =============================================================================
-# Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-# Script:  synth_yosys.tcl
-# Description: Yosys Synthesis Script for ARES-32 5-Stage Pipelined Core
-# =============================================================================
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# Script:      synth_yosys.tcl
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
+# Description: ASIC Logic Synthesis Script for ARES-32 5-Stage Pipelined Core
+#              Executes AST elaboration, logic optimization, technology mapping,
+#              and gate-level netlist generation targeting SkyWater SKY130.
+# ==============================================================================
 
 # Read SystemVerilog files with SV2012 support
 yosys -import

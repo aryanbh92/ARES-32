@@ -1,8 +1,10 @@
-# =============================================================================
-# Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-# Script:  run_synthesis.py
-# Description: ASIC Synthesis & Static Timing Analysis Report Generator
-# =============================================================================
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# Script:      run_synthesis.py
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
+# Description: ASIC Synthesis & Static Timing Analysis Report Automation
+#              Targets SkyWater SKY130 technology at 300 MHz target frequency
+# ==============================================================================
 
 import os
 import sys

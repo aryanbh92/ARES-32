@@ -1,9 +1,11 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_csr.sv
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_csr.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
 // Description: Synthesizable Machine-Mode Control & Status Register (CSR) Unit
+// Reference:   RISC-V Privileged Architecture Specification v20190608
 //              Implements Zicsr extension, trap vectoring, mepc/mcause, and mret
-// =============================================================================
+// ==============================================================================
 
 `timescale 1ns / 1ps
 

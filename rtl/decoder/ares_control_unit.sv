@@ -1,49 +1,49 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_control_unit.sv
-// Description: Synthesizable Main Control Unit, ALU Decoder, and Branch Evaluator
-// =============================================================================
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_control_unit.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
+// Description: Synthesizable Control Unit, ALU Decoder & Branch Evaluator
+//              Implements two-level hierarchical decoding for shallow logic depth
+// ==============================================================================
 
 `timescale 1ns / 1ps
 
 module ares_control_unit
     import ares_pkg::*;
 (
-    // Instruction Fields
+    // Instruction Bitfields
     input  logic [6:0]       opcode,          // inst[6:0]
     input  logic [2:0]       funct3,          // inst[14:12]
-    input  logic             funct7_b5,       // inst[30]
+    input  logic             funct7_b5,       // inst[30] (Differentiates ADD/SUB, SRL/SRA)
 
-    // Operand Comparison (for Branch Resolution in Decode)
-    input  logic [XLEN-1:0]  rs1_data,        // Source 1 value for branch comparison
-    input  logic [XLEN-1:0]  rs2_data,        // Source 2 value for branch comparison
+    // Operand Buses (Used for early branch resolution in Decode)
+    input  logic [XLEN-1:0]  rs1_data,        // Source register 1 value
+    input  logic [XLEN-1:0]  rs2_data,        // Source register 2 value
 
-    // Datapath Control Outputs
+    // Datapath Routing & Write Enables
     output logic             reg_write,       // Register file write-enable
-    output imm_src_e         imm_src,         // Immediate format selector
-    output alu_src_a_e       alu_src_a,       // Operand A selector (RS1 vs PC)
-    output alu_src_b_e       alu_src_b,       // Operand B selector (RS2 vs IMM)
-    output alu_op_e          alu_op,          // 4-bit ALU operation code
-    output logic             mem_read,        // Data memory read-enable
-    output logic             mem_write,       // Data memory write-enable
-    output result_src_e      result_src,      // Writeback multiplexer selector
-    output logic             pc_src,          // Next-PC selector (0: PC+4, 1: Branch/Jump Target)
-    output logic             jalr,            // JALR target selector (target = rs1 + imm)
-    output logic             is_illegal_inst  // High if instruction is invalid/unimplemented
+    output imm_src_e         imm_src,         // Immediate format selector (I, S, B, U, J)
+    output alu_src_a_e       alu_src_a,       // ALU Operand A selector (RS1 vs PC)
+    output alu_src_b_e       alu_src_b,       // ALU Operand B selector (RS2 vs Immediate)
+    output alu_op_e          alu_op,          // Decoded 4-bit ALU operation
+    output logic             mem_read,        // Data memory read strobe
+    output logic             mem_write,       // Data memory write strobe
+    output result_src_e      result_src,      // Writeback MUX select (ALU, MEM, PC+4)
+    output logic             pc_src,          // Next-PC select (0: PC+4, 1: Branch/Jump Target)
+    output logic             jalr,            // JALR target select (target = (rs1 + imm) & ~1)
+    output logic             is_illegal_inst  // Flag asserted on unrecognized opcode
 );
 
-    // -------------------------------------------------------------------------
-    // Internal Control Signals
-    // -------------------------------------------------------------------------
     logic branch;
     logic jump;
     logic branch_condition_met;
 
     // -------------------------------------------------------------------------
-    // Sub-Block 1: Main Opcode Decoder
+    // Level 1: Main Opcode Decoder
+    // Evaluates the primary 7-bit opcode to establish general datapath steering.
     // -------------------------------------------------------------------------
     always_comb begin
-        // Safe default values (prevent latch inference)
+        // Safe default assignments to guarantee no unintended latch inference
         reg_write       = 1'b0;
         imm_src         = IMM_I;
         alu_src_a       = ALU_SRC_A_RS1;
@@ -57,99 +57,81 @@ module ares_control_unit
         is_illegal_inst = 1'b0;
 
         case (opcode)
-            // -----------------------------------------------------------------
-            // R-Type: Register-Register Arithmetic
-            // -----------------------------------------------------------------
+            // R-Type: Register-Register arithmetic (ADD, SUB, AND, OR, SLL, etc.)
             OPCODE_R_TYPE: begin
-                reg_write = 1'b1;
-                alu_src_a = ALU_SRC_A_RS1;
-                alu_src_b = ALU_SRC_B_RS2;
+                reg_write  = 1'b1;
+                alu_src_a  = ALU_SRC_A_RS1;
+                alu_src_b  = ALU_SRC_B_RS2;
                 result_src = RESULT_ALU;
             end
 
-            // -----------------------------------------------------------------
-            // I-Type: Immediate Arithmetic (ADDI, SLTI, ANDI, etc.)
-            // -----------------------------------------------------------------
+            // I-Type: Immediate arithmetic (ADDI, SLTI, ANDI, etc.)
             OPCODE_I_IMM: begin
-                reg_write = 1'b1;
-                imm_src   = IMM_I;
-                alu_src_a = ALU_SRC_A_RS1;
-                alu_src_b = ALU_SRC_B_IMM;
+                reg_write  = 1'b1;
+                imm_src    = IMM_I;
+                alu_src_a  = ALU_SRC_A_RS1;
+                alu_src_b  = ALU_SRC_B_IMM;
                 result_src = RESULT_ALU;
             end
 
-            // -----------------------------------------------------------------
-            // Load Instructions (LW, LH, LB, LHU, LBU)
-            // -----------------------------------------------------------------
+            // Load: Memory read (LW, LH, LB, LHU, LBU)
             OPCODE_LOAD: begin
-                reg_write = 1'b1;
-                imm_src   = IMM_I;
-                alu_src_a = ALU_SRC_A_RS1;
-                alu_src_b = ALU_SRC_B_IMM;
-                mem_read  = 1'b1;
+                reg_write  = 1'b1;
+                imm_src    = IMM_I;
+                alu_src_a  = ALU_SRC_A_RS1;
+                alu_src_b  = ALU_SRC_B_IMM;
+                mem_read   = 1'b1;
                 result_src = RESULT_MEM;
             end
 
-            // -----------------------------------------------------------------
-            // Store Instructions (SW, SH, SB)
-            // -----------------------------------------------------------------
+            // Store: Memory write (SW, SH, SB)
             OPCODE_STORE: begin
-                imm_src   = IMM_S;
-                alu_src_a = ALU_SRC_A_RS1;
-                alu_src_b = ALU_SRC_B_IMM;
-                mem_write = 1'b1;
+                imm_src    = IMM_S;
+                alu_src_a  = ALU_SRC_A_RS1;
+                alu_src_b  = ALU_SRC_B_IMM;
+                mem_write  = 1'b1;
             end
 
-            // -----------------------------------------------------------------
-            // Branch Instructions (BEQ, BNE, BLT, BGE, BLTU, BGEU)
-            // -----------------------------------------------------------------
+            // Branch: Conditional jumps (BEQ, BNE, BLT, BGE, BLTU, BGEU)
             OPCODE_BRANCH: begin
-                imm_src   = IMM_B;
-                alu_src_a = ALU_SRC_A_RS1;
-                alu_src_b = ALU_SRC_B_RS2;
-                branch    = 1'b1;
+                imm_src    = IMM_B;
+                alu_src_a  = ALU_SRC_A_RS1;
+                alu_src_b  = ALU_SRC_B_RS2;
+                branch     = 1'b1;
             end
 
-            // -----------------------------------------------------------------
-            // Jump and Link (JAL)
-            // -----------------------------------------------------------------
+            // JAL: Unconditional Jump and Link
             OPCODE_JAL: begin
-                reg_write = 1'b1;
-                imm_src   = IMM_J;
-                jump      = 1'b1;
+                reg_write  = 1'b1;
+                imm_src    = IMM_J;
+                jump       = 1'b1;
                 result_src = RESULT_PC4; // Return address (PC+4) written to rd
             end
 
-            // -----------------------------------------------------------------
-            // Jump and Link Register (JALR)
-            // -----------------------------------------------------------------
+            // JALR: Register-Indirect Jump and Link
             OPCODE_JALR: begin
-                reg_write = 1'b1;
-                imm_src   = IMM_I;
-                jump      = 1'b1;
-                jalr      = 1'b1;
-                result_src = RESULT_PC4; // Return address (PC+4) written to rd
+                reg_write  = 1'b1;
+                imm_src    = IMM_I;
+                jump       = 1'b1;
+                jalr       = 1'b1;
+                result_src = RESULT_PC4;
             end
 
-            // -----------------------------------------------------------------
-            // Load Upper Immediate (LUI)
-            // -----------------------------------------------------------------
+            // LUI: Load Upper Immediate
             OPCODE_LUI: begin
-                reg_write = 1'b1;
-                imm_src   = IMM_U;
-                alu_src_a = ALU_SRC_A_RS1; // We feed zero into rs1 port or ALU pass
-                alu_src_b = ALU_SRC_B_IMM;
+                reg_write  = 1'b1;
+                imm_src    = IMM_U;
+                alu_src_a  = ALU_SRC_A_RS1;
+                alu_src_b  = ALU_SRC_B_IMM;
                 result_src = RESULT_ALU;
             end
 
-            // -----------------------------------------------------------------
-            // Add Upper Immediate to PC (AUIPC)
-            // -----------------------------------------------------------------
+            // AUIPC: Add Upper Immediate to PC
             OPCODE_AUIPC: begin
-                reg_write = 1'b1;
-                imm_src   = IMM_U;
-                alu_src_a = ALU_SRC_A_PC;  // Operand A is PC
-                alu_src_b = ALU_SRC_B_IMM; // Operand B is imm_ext
+                reg_write  = 1'b1;
+                imm_src    = IMM_U;
+                alu_src_a  = ALU_SRC_A_PC;  // Operand A routed from PC
+                alu_src_b  = ALU_SRC_B_IMM;
                 result_src = RESULT_ALU;
             end
 
@@ -160,7 +142,8 @@ module ares_control_unit
     end
 
     // -------------------------------------------------------------------------
-    // Sub-Block 2: ALU Operation Decoder
+    // Level 2: ALU Operation Decoder
+    // Evaluates funct3 and bit 30 (funct7_b5) to establish the exact ALU operation.
     // -------------------------------------------------------------------------
     always_comb begin
         case (opcode)
@@ -180,6 +163,7 @@ module ares_control_unit
             end
 
             // I-Type Immediate Arithmetic
+            // Note: Only SRAI / SRLI use funct7_b5. ADDI ignores bit 30.
             OPCODE_I_IMM: begin
                 case (funct3)
                     3'b000:  alu_op = ALU_ADD; // ADDI
@@ -194,20 +178,16 @@ module ares_control_unit
                 endcase
             end
 
-            // Memory Operations, AUIPC, and JALR all execute an address ADD
+            // Memory address generation (base + offset)
             OPCODE_LOAD,
             OPCODE_STORE,
             OPCODE_AUIPC,
-            OPCODE_JALR: begin
-                alu_op = ALU_ADD;
-            end
-
-            // LUI directly passes the immediate through the ALU (0 + imm)
+            OPCODE_JALR,
             OPCODE_LUI: begin
                 alu_op = ALU_ADD;
             end
 
-            // Branch Instructions: ALU subtracts to evaluate conditions
+            // Branch Instructions: subtract to compare operands
             OPCODE_BRANCH: begin
                 alu_op = ALU_SUB;
             end
@@ -219,7 +199,7 @@ module ares_control_unit
     end
 
     // -------------------------------------------------------------------------
-    // Sub-Block 3: Branch Condition Evaluator (ID Stage)
+    // Branch Condition Evaluation
     // -------------------------------------------------------------------------
     always_comb begin
         case (funct3)
@@ -233,7 +213,6 @@ module ares_control_unit
         endcase
     end
 
-    // PC Redirection signal: Active if unconditional jump OR taken conditional branch
     assign pc_src = (branch && branch_condition_met) || jump;
 
 endmodule : ares_control_unit

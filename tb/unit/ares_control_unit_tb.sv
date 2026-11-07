@@ -1,8 +1,11 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_control_unit_tb.sv
-// Description: Self-checking unit testbench for ARES-32 Control Unit
-// =============================================================================
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_control_unit_tb.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
+// Description: Two-Level Hierarchical Instruction Decoder Verification Testbench
+//              Validates main opcode decoding, ALU sub-decoding (funct3/funct7),
+//              and branch comparison condition evaluator across RV32I opcodes.
+// ==============================================================================
 
 `timescale 1ns / 1ps
 

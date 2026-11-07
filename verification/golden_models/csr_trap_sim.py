@@ -1,8 +1,10 @@
-# =============================================================================
-# Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-# Script:  csr_trap_sim.py
-# Description: Bit-accurate Golden Reference Model for Machine-Mode CSRs & Traps
-# =============================================================================
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# Script:      csr_trap_sim.py
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
+# Description: Bit-Accurate Golden Reference Model for Machine-Mode CSRs & Traps
+#              Simulates CSR atomic instructions, trap vectoring, and privilege states
+# ==============================================================================
 
 import sys
 

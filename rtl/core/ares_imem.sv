@@ -1,8 +1,9 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_imem.sv
-// Description: Synthesizable/Simulation Instruction Memory Model for Single-Cycle Core
-// =============================================================================
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_imem.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
+// Description: Synthesizable 4 KB Instruction Memory Model for Core Simulation
+// ==============================================================================
 
 `timescale 1ns / 1ps
 

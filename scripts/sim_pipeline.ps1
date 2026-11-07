@@ -1,6 +1,9 @@
-# =============================================================================
-# ARES-32: Simulation Script for 5-Stage Pipelined Processor Core
-# =============================================================================
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# Script:      sim_pipeline.ps1
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
+# Description: Automated compilation and simulation launcher for 5-Stage Pipeline
+# ==============================================================================
 
 $ErrorActionPreference = "Stop"
 

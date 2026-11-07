@@ -1,8 +1,11 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_single_cycle_top.sv
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_single_cycle_top.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
 // Description: Top-Level Synthesizable RV32I Single-Cycle Processor Core
-// =============================================================================
+//              Executes one instruction per clock period (CPI = 1.0)
+//              Serves as the architectural baseline for pipelined speedup comparisons
+// ==============================================================================
 
 `timescale 1ns / 1ps
 

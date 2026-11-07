@@ -1,8 +1,10 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_pipe_if_id.sv
-// Description: IF/ID Pipeline Register (Fetch to Decode)
-// =============================================================================
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_pipe_if_id.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
+// Description: IF/ID Inter-Stage Pipeline Register (Fetch to Decode)
+//              Supports synchronous stall (hold) and flush (bubble injection)
+// ==============================================================================
 
 `timescale 1ns / 1ps
 

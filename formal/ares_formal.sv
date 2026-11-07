@@ -1,8 +1,11 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_formal.sv
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_formal.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
 // Description: Formal Verification Harness for Bounded Model Checking (SymbiYosys)
-// =============================================================================
+//              Proves architectural invariants: ALU mathematical correctness,
+//              x0 register zero-immutability, and mutual exclusion of hazard stalls.
+// ==============================================================================
 
 `timescale 1ns / 1ps
 

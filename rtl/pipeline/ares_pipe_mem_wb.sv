@@ -1,8 +1,10 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_pipe_mem_wb.sv
-// Description: MEM/WB Pipeline Register (Memory Access to Writeback)
-// =============================================================================
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_pipe_mem_wb.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
+// Description: MEM/WB Inter-Stage Pipeline Register (Memory Access to Writeback)
+//              Latching synchronous SRAM read words and ALU outputs for register commit
+// ==============================================================================
 
 `timescale 1ns / 1ps
 
@@ -33,6 +35,13 @@ module ares_pipe_mem_wb
     output logic [XLEN-1:0]  wb_pc_plus_4
 );
 
+    // -------------------------------------------------------------------------
+    // Synchronous Pipeline Flop Array
+    // Design Note: Isolates memory SRAM access timing paths from the register 
+    // file write ports. `wb_alu_result` and `wb_read_data` are multiplexed in 
+    // the WB stage before feeding the writeback port of `ares_regfile` as well 
+    // as MEM-to-EX forwarding networks.
+    // -------------------------------------------------------------------------
     always_ff @(posedge clk or negedge rst_n) begin
         if (!rst_n) begin
             wb_reg_write   <= 1'b0;

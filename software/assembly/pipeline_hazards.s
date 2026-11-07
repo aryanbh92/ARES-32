@@ -1,4 +1,10 @@
-# ARES-32 Pipeline Hazard Verification Program
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# Program:     pipeline_hazards.s
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
+# Description: Targeted verification suite for 5-stage microarchitecture hazards
+#              Tests RAW forwarding paths, load-use bubbles, and branch flushes
+# ==============================================================================
 
 0x0000:  00A00093    addi x1, x0, 10
 0x0004:  01400113    addi x2, x0, 20

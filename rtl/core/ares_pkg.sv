@@ -1,8 +1,9 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_pkg.sv
-// Description: Global architectural definitions, enumerations, and opcodes
-// =============================================================================
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_pkg.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
+// Description: Global architectural definitions, types, enumerations, and opcodes
+// ==============================================================================
 
 `ifndef ARES_PKG_SV
 `define ARES_PKG_SV

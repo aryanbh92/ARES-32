@@ -1,8 +1,10 @@
-# =============================================================================
-# Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-# Script:  assembler.py
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# Script:      assembler.py
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
 # Description: Lightweight RV32I Mini-Assembler for Test Programs
-# =============================================================================
+#              Encodes R, I, S, B, U, and J instructions into synthesizable HEX bytes
+# ==============================================================================
 
 import os
 import sys

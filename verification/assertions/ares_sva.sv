@@ -1,8 +1,11 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_sva.sv
-// Description: SystemVerilog Concurrent Assertions (SVA) for Processor Core Verification
-// =============================================================================
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_sva.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
+// Description: SystemVerilog Concurrent Assertions (SVA) Module
+//              Formal properties & protocol checkers: PC word alignment,
+//              x0 immutability, load-use hazard bubble assertions, and pipeline integrity.
+// ==============================================================================
 
 `timescale 1ns / 1ps
 

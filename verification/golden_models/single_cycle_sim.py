@@ -1,8 +1,10 @@
-# =============================================================================
-# Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-# Script:  single_cycle_sim.py
-# Description: Instruction-accurate Architectural Simulator for Single-Cycle Core
-# =============================================================================
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# Script:      single_cycle_sim.py
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
+# Description: Instruction-Accurate Architectural Simulator for Single-Cycle Core
+#              Executes assembled machine programs and logs full register/memory state
+# ==============================================================================
 
 import os
 import sys

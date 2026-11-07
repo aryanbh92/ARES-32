@@ -1,8 +1,11 @@
-# =============================================================================
-# Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-# Script:  pipeline_sim.py
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# Script:      pipeline_sim.py
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
 # Description: Cycle-Accurate 5-Stage Pipeline Simulator with Hazards & Forwarding
-# =============================================================================
+#              Models IF, ID, EX, MEM, WB with EX-to-EX/MEM-to-EX forwarding,
+#              load-use stall injection, and branch flush handling
+# ==============================================================================
 
 import os
 import sys

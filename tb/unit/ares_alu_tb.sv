@@ -1,8 +1,11 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_alu_tb.sv
-// Description: Self-checking unit testbench for ARES-32 ALU
-// =============================================================================
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_alu_tb.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
+// Description: Self-checking directed & corner-case verification testbench for ALU
+//              Covers edge cases: INT_MIN/MAX, signed vs unsigned comparisons,
+//              shift truncation [4:0], overflow wrap-around, and zero flag gating.
+// ==============================================================================
 
 `timescale 1ns / 1ps
 

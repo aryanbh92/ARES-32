@@ -1,9 +1,11 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_pipeline_tb.sv
-// Description: Integration SystemVerilog Testbench for 5-Stage Pipelined Core
-//              Verifies RAW Data Forwarding, Load-Use Stalls, and Branch Flushes
-// =============================================================================
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_pipeline_tb.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
+// Description: System-Level Integration Testbench for 5-Stage Pipelined Core
+//              Verifies RAW Data Forwarding (EX->EX, MEM->EX), 1-cycle Load-Use
+//              hardware stall bubbles, and 2-stage speculative branch flushes.
+// ==============================================================================
 
 `timescale 1ns / 1ps
 

@@ -1,8 +1,10 @@
-# =============================================================================
-# Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-# Script:  imm_gen_ref.py
-# Description: Bit-accurate Golden Reference Model for Immediate Generator
-# =============================================================================
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# Script:      imm_gen_ref.py
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
+# Description: Bit-Accurate Golden Reference Model for Immediate Generator
+#              Extracts and sign-extends RV32I I, S, B, U, and J immediate formats
+# ==============================================================================
 
 import sys
 

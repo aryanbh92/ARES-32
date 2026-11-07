@@ -1,4 +1,10 @@
-# ARES-32 Test Program Assembly Listing
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# Program:     test_program.s
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
+# Description: Architectural verification firmware for Single-Cycle execution
+#              Tests arithmetic, memory store/load, loop accumulation, and jumps
+# ==============================================================================
 
 0x0000:  00A00093    addi x1, x0, 10
 0x0004:  01400113    addi x2, x0, 20

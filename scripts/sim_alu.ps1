@@ -1,6 +1,9 @@
-# =============================================================================
-# ARES-32: Simulation Script for ALU Unit Test
-# =============================================================================
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# Script:      sim_alu.ps1
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
+# Description: Automated compilation and simulation launcher for ALU unit test
+# ==============================================================================
 
 $ErrorActionPreference = "Stop"
 

@@ -1,8 +1,10 @@
-# =============================================================================
-# Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-# Script:  alu_ref.py
-# Description: Bit-accurate Golden Reference Model for the RV32I ALU
-# =============================================================================
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# Script:      alu_ref.py
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
+# Description: Bit-Accurate Golden Reference Model for the RV32I ALU
+#              Simulates 10 arithmetic/logic operations with 32-bit truncation & sign casting
+# ==============================================================================
 
 import sys
 

@@ -1,8 +1,9 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_pc.sv
-// Description: Synthesizable 32-bit Program Counter Register
-// =============================================================================
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_pc.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
+// Description: Synthesizable 32-bit Program Counter Register with synchronous enable
+// ==============================================================================
 
 `timescale 1ns / 1ps
 

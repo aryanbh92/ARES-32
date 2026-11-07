@@ -1,8 +1,11 @@
-# =============================================================================
-# Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-# Script:  interactive_tester.py
-# Description: Interactive Hands-On Hardware Testing Console for Beginners
-# =============================================================================
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# Script:      interactive_tester.py
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
+# Description: Interactive Hands-On Hardware Verification Console
+#              Enables interactive experimentation with ALU operations, RegFile
+#              ports, 5-stage pipeline stepping, and automated testsuites.
+# ==============================================================================
 
 import os
 import sys

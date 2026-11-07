@@ -1,8 +1,11 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_imm_gen_tb.sv
-// Description: Self-checking unit testbench for ARES-32 Immediate Generator
-// =============================================================================
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_imm_gen_tb.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
+// Description: Immediate Generator Verification Testbench
+//              Validates bit-swizzling and two's complement sign-extension for
+//              I, S, B, U, and J instruction immediate formats across edge vectors.
+// ==============================================================================
 
 `timescale 1ns / 1ps
 

@@ -1,9 +1,10 @@
-# =============================================================================
-# Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-# File:    ares_constraints.sdc
-# Target:  SkyWater SKY130 Standard Cell Library (130nm)
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# File:        ares_constraints.sdc
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
+# Target:      SkyWater SKY130 Standard Cell Library (130nm)
 # Target Clock: 300 MHz (Clock Period = 3.33 ns)
-# =============================================================================
+# ==============================================================================
 
 # Define Master Clock (300 MHz)
 create_clock -name clk -period 3.33 [get_ports clk]

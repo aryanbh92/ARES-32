@@ -1,9 +1,14 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_pipeline_top.sv
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_pipeline_top.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
 // Description: Complete Synthesizable 5-Stage Pipelined RV32I Processor Core
-//              Includes Hazard Detection Unit, Forwarding Unit, and 4 Pipeline Registers
-// =============================================================================
+//              - Classic Hennessy-Patterson 5-stage datapath (IF, ID, EX, MEM, WB)
+//              - Inter-stage pipeline registers with synchronous reset and hold
+//              - Prioritized data forwarding network (EX-to-EX and MEM-to-EX)
+//              - Automated load-use interlock unit injecting 1-cycle stall bubble
+//              - Branch condition resolution in EX stage with 2-stage speculative flush
+// ==============================================================================
 
 `timescale 1ns / 1ps
 

@@ -1,8 +1,11 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_coverage.sv
-// Description: Functional Coverage Model for ARES-32 Processor Core
-// =============================================================================
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_coverage.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
+// Description: Functional Coverage Model for ARES-32 Processor Verification
+//              Contains covergroups for Opcode distribution, ALU operations,
+//              Hazard forwarding cross-coverage, stall cycles, and branch directions.
+// ==============================================================================
 
 `timescale 1ns / 1ps
 

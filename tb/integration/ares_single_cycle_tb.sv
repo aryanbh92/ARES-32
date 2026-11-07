@@ -1,8 +1,11 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_single_cycle_tb.sv
-// Description: Integration SystemVerilog Testbench for ARES-32 Single-Cycle Core
-// =============================================================================
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_single_cycle_tb.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
+// Description: System-Level Integration Testbench for ARES-32 Single-Cycle Core
+//              Executes multi-instruction architectural test firmware, monitors
+//              register commit writebacks, and verifies final machine state.
+// ==============================================================================
 
 `timescale 1ns / 1ps
 

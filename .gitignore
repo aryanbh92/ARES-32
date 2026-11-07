@@ -1,0 +1,36 @@
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# File:        .gitignore
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
+# ==============================================================================
+
+# Python bytecode & cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.pytest_cache/
+
+# EDA & Simulation artifacts
+*.vvp
+*.vcd
+*.wlf
+*.fsdb
+*.vpd
+transcript
+work/
+*.log
+*.jou
+*.pb
+
+# Formal verification outputs
+*.sby/
+*.smt2
+
+# Synthesis generated netlists & logs
+*.netlist.v
+yosys_run.log
+
+# Operating System artifacts
+Thumbs.db
+Desktop.ini
+.DS_Store

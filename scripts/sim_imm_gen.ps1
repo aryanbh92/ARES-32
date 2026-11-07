@@ -1,6 +1,9 @@
-# =============================================================================
-# ARES-32: Simulation Script for Immediate Generator Unit Test
-# =============================================================================
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# Script:      sim_imm_gen.ps1
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
+# Description: Automated compilation and simulation launcher for ImmGen test
+# ==============================================================================
 
 $ErrorActionPreference = "Stop"
 

@@ -1,8 +1,10 @@
-# =============================================================================
-# Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-# Script:  control_unit_ref.py
-# Description: Bit-accurate Golden Reference Model for the Control Unit
-# =============================================================================
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# Script:      control_unit_ref.py
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
+# Description: Bit-Accurate Golden Reference Model for the Hierarchical Control Unit
+#              Models Main Opcode Decoder, ALU Sub-Decoder, and Branch Condition Evaluator
+# ==============================================================================
 
 import sys
 

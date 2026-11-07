@@ -1,8 +1,10 @@
-// =============================================================================
-// Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-// Module:  ares_pipe_id_ex.sv
-// Description: ID/EX Pipeline Register (Decode to Execute)
-// =============================================================================
+// ==============================================================================
+// Project:     ARES-32 Processor Core
+// Module:      ares_pipe_id_ex.sv
+// Author:      Aryan (ARES-32 Architecture & Silicon Team)
+// Description: ID/EX Inter-Stage Pipeline Register (Decode to Execute)
+//              Propagates decoded control words, immediate constants, and operand specs
+// ==============================================================================
 
 `timescale 1ns / 1ps
 

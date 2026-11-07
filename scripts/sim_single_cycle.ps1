@@ -1,6 +1,9 @@
-# =============================================================================
-# ARES-32: Simulation Script for Single-Cycle Processor Core
-# =============================================================================
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# Script:      sim_single_cycle.ps1
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
+# Description: Automated compilation and simulation launcher for Single-Cycle core
+# ==============================================================================
 
 $ErrorActionPreference = "Stop"
 

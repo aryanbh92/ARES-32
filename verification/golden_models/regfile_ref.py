@@ -1,8 +1,10 @@
-# =============================================================================
-# Project: ARES-32 (Advanced RISC-V Engineering & Silicon Platform)
-# Script:  regfile_ref.py
-# Description: Bit-accurate Golden Reference Model for the 32x32 RegFile
-# =============================================================================
+# ==============================================================================
+# Project:     ARES-32 Processor Core
+# Script:      regfile_ref.py
+# Author:      Aryan (ARES-32 Architecture & Silicon Team)
+# Description: Bit-Accurate Golden Reference Model for the 32x32 RegFile
+#              Simulates dual asynchronous reads, write-through bypass, and x0 immutability
+# ==============================================================================
 
 import sys
 
